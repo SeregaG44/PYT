@@ -3,14 +3,14 @@
 # ● Збільшіть кожне число в 3 рази та виведіть результат
 # ● Замініть усі числа більші 10 на 0 та виведіть результат
 
-# num = [1, 8, -5, 9]
-# print(num)
-# for i in range(len(num)):
-#    num[i] *= 3
+# nums = [1, 8, -5, 9]
+# print(nums)
+# for i in range(len(nums)):
+#    nums[i] *= 3
 
-#    if num[i] > 10:
-#        num[i] = 0
-#        print(f"{num =}")
+#    if nums[i] > 10:
+#        nums[i] = 0
+#        print(f"{nums =}")
 
 
 # 2 Користувач вводить числа, поки не введе -1. Збережіть усі ці
@@ -90,7 +90,7 @@
 
 # print("Температури:", temperatures)
 
-# for i in range(days):
+# for i in range(1, days):
 #    difference = temperatures[i] - temperatures[i - 1]
 #    print(f"Різниця температур за {i + 1}-й день: {difference}")
 
@@ -105,43 +105,107 @@
 # При додаванні клієнта, добавте рахунок в 0грн в кінець списку.
 # В інших випадках запросіть ID(індекс) клієнта і якщо він вірний, то проведіть операцію
 
-print("1 - Додати клієнта")
-print("2 - Видалити клієнта")
-print("3 - Поповнити рахунок")
-print("4 - Зняти кошти")
-print("5 - Вихід")
+# print("1 - Додати клієнта")
+# print("2 - Видалити клієнта")
+# print("3 - Поповнити рахунок")
+# print("4 - Зняти кошти")
+# print("5 - Вихід")
 
-clients = []
-checks = []
+# clients = []
+# checks = []
+
+# while True:
+#    menu = int(input("Введіть команду (1-5): "))
+#    if menu == 1:
+#        client = input("Введіть ім'я клієнта: ")
+#        clients.append(client)
+#        checks.append(0)
+
+#    elif menu == 2:
+#        client = input("Введіть ім'я клієнта: ")
+#        if client in clients:
+#            idx = clients.index(client)
+
+#            clients.pop(idx)
+#            checks.pop(idx)  # треба ще видалити рахунок
+
+#    elif menu == 3:
+#        client = input("Введіть ім'я клієнта: ")
+#        if client in clients:
+#            idx = clients.index(client)
+#            amount = int(input("Введіть суму: "))
+#            checks[idx] += amount
+#            print(f"Рахунок: {client}, поповнено {amount}, Cума: {checks[idx]}")
+
+#    elif menu == 4:
+#        client = input("Введіть ім'я клієнта: ")
+#        if client in clients:
+#            idx = clients.index(client)
+#            amount = int(input("Введіть суму: "))
+#            checks[idx] -= amount
+#            print(f"Рахунок: {client}, знято {amount}, Cума рахунку: {checks[idx]}")
+
+#    else:
+#        print("Вихід")
+#        break
+
+
+# 7 Створіть за стосунок магазин. Є список з цінами товарів.
+# Користувач обирає одну з дій
+# ● Додати товар до кошика
+# ● Видалити товар з кошика
+# ● Очистити кошик
+# ● Вивести загальну ціну
+# ● Вихід
+# Де потрібно, користувач вводить ID(індекс) товару та його кількість
+
+prices = [50, 20, 40, 50, 30, 80, 100]
+products = [0] * len(prices)
+
+print("1 - Додати товар")
+print("2 - Видалити товар")
+print("3 - Очістити кошик")
+print("4 - Вивести загальну суму")
+print("5 - Вихід")
 
 while True:
     menu = int(input("Введіть команду (1-5): "))
     if menu == 1:
-        client = input("Введіть ім'я клієнта: ")
-        clients.append(client)
-        checks.append(0)
+        product = int(input("Введіть ID товару: "))
+        qty = int(input("Введіть кількість: "))
+        if 0 <= product < len(prices) and qty > 0:
+            products[product] += qty
+            print("Товар додано до кошика.")
+        else:
+            print("Некоректний ID або кількість.")
 
     elif menu == 2:
-        client = input("Введіть ім'я клієнта: ")
-        clients.pop(client)
-        checks.pop(0)
+        product = int(input("Введіть ID товару: "))
+        qty = int(input("Введіть кількість: "))
+        if 0 <= product < len(prices) and qty > 0:
+            if qty >= products[product]:
+                products[product] = 0
+
+            else:
+                products[product] -= qty
+            print("Кількість товару в кошику оновлено.")
+
+        else:
+            print("Некоректний ID або кількість.")
 
     elif menu == 3:
-        client = input("Введіть ім'я клієнта: ")
-        if client in clients:
-            idx = clients.index(client)
-            amount = int(input("Введіть суму: "))
-            checks[idx] += amount
-            print(f"Рахунок: {client}, поповнено {amount}, Cума рахунку: {checks[idx]}")
+        products = [0] * len(prices)
+        print("Кошик очищено.")
 
     elif menu == 4:
-        client = input("Введіть ім'я клієнта: ")
-        if client in clients:
-            idx = clients.index(client)
-            amount = int(input("Введіть суму: "))
-            checks[idx] -= amount
-            print(f"Рахунок: {client}, знято {amount}, Cума рахунку: {checks[idx]}")
+        total = 0
+        for i in range(len(prices)):
+            total += prices[i] * products[i]
+        print(f"Загальна сума кошика: {total:.2f} грн")
+
+    elif menu == 5:
+        print("До побачення!")
+        break
 
     else:
-        print("Вихід")
-        break
+        print("Невідома команда, спробуйте ще раз.")
