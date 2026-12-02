@@ -218,6 +218,90 @@
 # Приклад скілів та кількість статів(числа написані в тому ж
 # порядку як і в stat_names)
 
-fireball = [12, 15, 28, 10, 5]
-lightning = [7, 13, 15, 30, 10]
-silence = [23, 10, 12, 7, 18]
+import random
+
+STAT_NAMES = ["Strength", "Wisdom", "Intelligence", "Charisma", "Dexterity"]
+
+skills_names = ["fireball", "lightning", "silence"]
+skills_costs = [
+    [12, 15, 28, 10, 5],  # fireball
+    [7, 13, 15, 30, 10],  # lightning
+    [23, 10, 12, 7, 18],  # silence
+]
+stats = [0] * len(STAT_NAMES)
+
+while True:
+    print("1 - Подивитися стати")
+    print("2 - Збільшити значення стату")
+    print("3 - Переглянути список скілів")
+    print("4 - Переглянути стат для певного скіла")
+    print("5 - Застосувати скіл")
+    print("6 - Вихід")
+
+    menu = int(input("Введіть команду (1-6): "))
+
+    if menu == 1:
+        for i in range(len(STAT_NAMES)):
+            print(f"{STAT_NAMES[i]} - {stats[i]}")
+        print()
+
+    elif menu == 2:
+        print("Strength", "Wisdom", "Intelligence", "Charisma", "Dexterity")
+        chosen_stat = input("\nОберіть характеристику для покращення: ")
+        bonus = random.randint(5, 10)
+        if chosen_stat in STAT_NAMES:
+            idx = STAT_NAMES.index(chosen_stat)
+            stats[idx] += bonus
+            print()
+            print(f"{chosen_stat} Збільшено на {bonus}")
+            print()
+            print("Нові стати:")
+            for i in range(len(STAT_NAMES)):
+                print(f"{STAT_NAMES[i]}: {stats[i]}")
+            print()
+
+    elif menu == 3:
+        for i in range(len(skills_names)):
+            print(f"{i + 1} - {skills_names[i]}")
+        print()
+
+    elif menu == 4:
+        print("fireball", "lightning", "silence")
+        skills_name = input("Введіть назву скіла: ")
+        if skills_name in skills_names:
+            s_idx = skills_names.index(skills_name)
+            req = skills_costs[s_idx]
+            for i in range(len(STAT_NAMES)):
+                print(f"{STAT_NAMES[i]} - {req[i]}")
+            print()
+
+    elif menu == 5:
+        print("fireball", "lightning", "silence")
+        skills_name = input("Введіть назву скіла: ")
+        if skills_name in skills_names:
+            s_idx = skills_names.index(skills_name)
+            req = skills_costs[s_idx]
+
+            matched = 0
+            for i in range(len(STAT_NAMES)):
+                if stats[i] >= req[i]:
+                    matched += 1
+            if matched == len(STAT_NAMES):
+                print(f"{skills_name} застосовано")
+                print()
+
+            else:
+                print("Недостатньо статів")
+            print()
+
+        else:
+            print("Такого скіла немає")
+        print()
+
+    elif menu == 5:
+        print("Вихід")
+        break
+
+    else:
+        print("Невідома команда")
+        print()
