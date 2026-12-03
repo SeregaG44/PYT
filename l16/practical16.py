@@ -41,8 +41,18 @@ for password in bad_passwords:
     hidden_passwords.append(clean)
 print(hidden_passwords)
 
-trimmed = []
+trimmeds = []
 for password in hidden_passwords:
-    clean = password[:16]
-    trimmed.append(clean)
-print(trimmed)
+    digits = ""
+    for ch in password:
+        if ch.isdigit():
+            digits += ch
+    trimmeds.append(digits[:16])
+print(trimmeds)
+
+hidden_list = []
+for trimmed in trimmeds:
+    if len(trimmed) == 16:
+        masked = trimmed[:4] + "*" * 8 + trimmed[-4:]
+        hidden_list.append(masked)
+print(hidden_list)
