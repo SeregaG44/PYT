@@ -64,14 +64,12 @@ while True:
     if survey == "end":
         break
 
-    found = False
-    for i in range(len(variants)):
-        if survey == variants[i]:
-            counts[i] += 1
-            found = True
-
-    if not found:
+    if survey not in variants:
         print("Невірний варіант відповіді.")
+        continue
+
+    ind = variants.index(survey)
+    counts[ind] += 1
 
 for i in range(len(variants)):
     print(f"{counts[i]} – {variants[i]}")
