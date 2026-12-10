@@ -53,12 +53,71 @@
 # змінитися за межами функції
 
 
-def remove_grade(list_elements: list[str], elements_remove: str):
-    if elements_remove in list_elements:
-        list_elements.remove(elements_remove)
+# def remove_grade(list_elements: list[str], elements_remove: str):
+#    if elements_remove in list_elements:
+#        list_elements.remove(elements_remove)
 
 
-names = ["Анна", "Андрій", "Олег", "Олександр", "Марія", "Артем"]
-remove_grade(names, "Марія")
+# names = ["Анна", "Андрій", "Олег", "Олександр", "Марія", "Артем"]
+# remove_grade(names, "Марія")
 
-print(names)
+# print(names)
+
+
+# 4 Напишіть програму для плейлисту
+# Функціонал:
+# 1. показати плейлист
+# 2. додати пісню(в кінець списку)
+# 3. видалити пісню за назвою
+# 4. знайти пісню за частиною назви
+# 5. перемішати плейлист
+# 6. вихід
+
+import random
+
+
+def show_options():
+    print("1. показати плейлист")
+    print("2. додати пісню(в кінець списку)")
+    print("3. видалити пісню за назвою")
+    print("4. знайти пісню за частиною назви")
+    print("5. перемішати плейлист")
+    print("6. вихід")
+    print()
+
+
+def show_playlist(playlist):
+    if not playlist:
+        print("Список порожній")
+        return
+    for song in playlist:
+        print(song)
+
+
+def get_song():
+    pass
+
+
+def add_song(playlist, song):
+    pass
+
+
+def remove_song(playlist, song):
+    pass
+
+
+def find_songs(playlist, part):
+    pass
+
+
+def shuffle_playlist(playlist):
+    """Перемішує плейлист на місці."""
+    random.shuffle(playlist)
+    print("Плейлист перемішано")
+
+
+playlist = ["1", "2", "3", "4"]
+
+while True:
+    show_options()
+    choice = input("Оберіть опцію: ").strip()
