@@ -7,12 +7,13 @@
 # ● str – фраза на початку
 
 # def show_list(items, heading):
-#    for item in items:
-#        print(heading, item)
-
 #    if not items:
 #        print("Список порожній")
 #        return
+
+#    print(heading)
+#    for item in items:
+#        print(f"    {item}")
 
 
 # products = ["Молоко", "Хліб", "Яйця", "Сир"]
@@ -27,18 +28,37 @@
 # Результат: list – список імен, які починаються на
 # потрібну літеру
 
+# def find_names(names, letter):
+#    correct_names = []
 
-def find_names(names, letter):
-    correct_names = []
+#    for name in names:
+#        if name[0].lower() == letter.lower():
+#            correct_names.append(name)
 
-    for name in names:
-        if name[0].lower() == letter.lower():
-            correct_names.append(name)
+#    return correct_names
 
-    return correct_names
+
+# names = ["Анна", "Андрій", "Олег", "Олександр", "Марія", "Артем"]
+# filtered_names = find_names(names, "а")
+
+# print(filtered_names)
+
+
+# 3 Напишіть функцію яка видаляє певний елемент зі
+# списку.
+# Параметри:
+# ● list – список елементів
+# ● str – елемент для видалення
+# Функція нічого не повертає, список повинен
+# змінитися за межами функції
+
+
+def remove_grade(list_elements: list[str], elements_remove: str):
+    if elements_remove in list_elements:
+        list_elements.remove(elements_remove)
 
 
 names = ["Анна", "Андрій", "Олег", "Олександр", "Марія", "Артем"]
-filtered_names = find_names(names, "а")
+remove_grade(names, "Марія")
 
-print(filtered_names)
+print(names)
