@@ -20,19 +20,19 @@
 # ● bool - логічна змінна(назвіть її is_full) чи квадрат має
 # бути заповненим
 
-# def draw_square(int, str, is_full):
-#    if int <= 0:
+# def draw_square(length, symbol, is_full):
+#    if length <= 0:
 #        return
 
-#    for row in range(int):
-#        if is_full or row == 0 or row == int - 1:
-#            print(str * int)
+#    for row in range(length):
+#        if is_full or row == 0 or row == length - 1:
+#            print(symbol * length)
 
 #        else:
-#            if int == 1:
-#                print(str)
+#            if length == 1:
+#                print(symbol)
 #            else:
-#                print(str + " " * (int - 2) + str)
+#                print(symbol + " " * (length - 2) + symbol)
 
 
 # draw_square(5, "#", True)
@@ -117,4 +117,3 @@ while True:
         break
     else:
         print("Невірний пунк меню, оберіть (1-3)")
-        continue
