@@ -6,7 +6,7 @@
 # ● list – сам список
 # ● str – фраза на початку
 
-# def show_list(items, heading):
+# def show_list(items: list, heading: str) -> None:
 #    if not items:
 #        print("Список порожній")
 #        return
@@ -76,48 +76,133 @@
 import random
 
 
-def show_options():
+def show_options():  # показати меню
     print("1. показати плейлист")
     print("2. додати пісню(в кінець списку)")
     print("3. видалити пісню за назвою")
     print("4. знайти пісню за частиною назви")
     print("5. перемішати плейлист")
-    print("6. вихід")
+    print("6. показати плейлист в алфавітному порядку")
+    print("7. вихід")
     print()
 
 
-def show_playlist(playlist):
+def show_playlist(playlist):  # 1. показати плейлист
     if not playlist:
         print("Список порожній")
         return
     for song in playlist:
         print(song)
+    print()
 
 
-def get_song():
-    pass
+def get_song(playlist):
+    if not playlist:
+        print("Список порожній")
+        return
+
+    playlist.sort()
+    for song in playlist:
+        print(song)
+    print()
 
 
-def add_song(playlist, song):
-    pass
+def add_song(playlist, song):  # 2. додати пісню(в кінець списку)
+    title = song.strip().lower()
+    if not title:
+        print("Назва пісні не може бути порожньою.")
+        return
+    if title in playlist:
+        print(f"{title} вже є у списку")
+        return
+
+    playlist.append(title)
+    print(f"{title} додано до списку")
+    print()
 
 
-def remove_song(playlist, song):
-    pass
+def remove_song(playlist, song):  # 3. видалити пісню за назвою
+    title = song.strip().lower()
+    if not title:
+        print("Назва пісні не може бути порожньою.")
+        return
+    if title not in playlist:
+        print(f"{title} немає у списку")
+        return
+
+    playlist.remove(title)
+    print(f"{title} видалено зі списку")
+    print()
 
 
-def find_songs(playlist, part):
-    pass
+def find_songs(playlist, part):  # 4. знайти пісню за частиною назви
+    if not playlist:
+        print("Список порожній")
+        return
+
+    query = part.strip().lower()
+    if not query:
+        print("Пошуковий запит не може бути порожнім.")
+        return
+
+    found = False
+    for song in playlist:
+        if query in song.lower():
+            print(f"Play {song}")
+            found = True
+    print()
+
+    if not found:
+        print(f"{query} не має в списку")
 
 
-def shuffle_playlist(playlist):
+def shuffle_playlist(playlist):  # 5. перемішати плейлист
     """Перемішує плейлист на місці."""
     random.shuffle(playlist)
     print("Плейлист перемішано")
+    print()
 
 
-playlist = ["1", "2", "3", "4"]
-
+playlist = [
+    "Bohemian Rhapsody - Queen",
+    "Blinding Lights - The Weeknd",
+    "Shape of You - Ed Sheeran",
+    "Numb - Linkin Park",
+    "Believer - Imagine Dragons",
+    "Smells Like Teen Spirit - Nirvana",
+    "Billie Jean - Michael Jackson",
+    "Lose Yourself - Eminem",
+]
 while True:
     show_options()
     choice = input("Оберіть опцію: ").strip()
+
+    if choice == "1":
+        show_playlist(playlist)
+
+    elif choice == "2":
+        song = input("Введіть назву пісні: ")
+        add_song(playlist, song)
+
+    elif choice == "3":
+        song = input("Введіть назву пісні: ")
+        remove_song(playlist, song)
+
+    elif choice == "4":
+        part = input("Введіть назву пісні: ")
+        find_songs(playlist, part)
+
+    elif choice == "5":
+        shuffle_playlist(playlist)
+
+    elif choice == "6":
+        get_song(playlist)
+        print("Вихід")
+
+    elif choice == "7":
+        print("Вихід")
+        break
+
+    else:
+        print("Невідама команда меню, оберіть (1-6)")
+        print()
