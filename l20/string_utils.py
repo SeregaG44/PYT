@@ -17,10 +17,6 @@ def remove_punctuation(text: str) -> str:
     return result
 
 
-text = ""
-print(remove_punctuation(text))
-
-
 def count_vowels(text: str) -> int:
     vowels = "аеєиіїоуюя"
     count = 0
